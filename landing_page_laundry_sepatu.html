@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanStep - Jasa Laundry & Perawatan Sepatu Premium</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#0d9488', // Teal fresh utama
+                            600: '#0f766e',
+                            700: '#115e59',
+                            900: '#134e4a',
+                        },
+                        secondary: {
+                            500: '#0284c7', // Sky Blue untuk aksen air/bersih
+                            600: '#0369a1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom styling for before/after slider */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .image-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between p-4 sm:px-6 lg:px-8">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-500 to-secondary-500 text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-shoe-prints text-lg transform -rotate-45"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-slate-900">Clean<span class="text-brand-500">Step</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#tentang" class="hover:text-brand-500 transition-colors">Tentang Kami</a>
+                <a href="#layanan" class="hover:text-brand-500 transition-colors">Layanan</a>
+                <a href="#before-after" class="hover:text-brand-500 transition-colors">Hasil Clean</a>
+                <a href="#estimator" class="hover:text-brand-500 transition-colors">Kalkulator Biaya</a>
+                <a href="#faq" class="hover:text-brand-500 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- CTA Header -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:+6285267687973" class="text-sm font-semibold text-slate-600 hover:text-brand-500 flex items-center gap-2">
+                    <i class="fa-solid fa-phone text-brand-500"></i> +62 852-6768-7973
+                </a>
+                <button onclick="openBookingModal()" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/20 active:scale-95">
+                    Pesan Sekarang
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="p-2 md:hidden text-slate-600 hover:text-slate-900 focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-6 space-y-4 shadow-xl">
+            <a href="#tentang" class="block text-base font-semibold text-slate-700 hover:text-brand-500 py-2">Tentang Kami</a>
+            <a href="#layanan" class="block text-base font-semibold text-slate-700 hover:text-brand-500 py-2">Layanan</a>
+            <a href="#before-after" class="block text-base font-semibold text-slate-700 hover:text-brand-500 py-2">Hasil Clean</a>
+            <a href="#estimator" class="block text-base font-semibold text-slate-700 hover:text-brand-500 py-2">Kalkulator Biaya</a>
+            <a href="#faq" class="block text-base font-semibold text-slate-700 hover:text-brand-500 py-2">FAQ</a>
+            <hr class="border-slate-100">
+            <div class="flex flex-col gap-4">
+                <a href="tel:+6285267687973" class="text-base font-semibold text-slate-700 flex items-center gap-3">
+                    <i class="fa-solid fa-phone text-brand-500"></i> +62 852-6768-7973
+                </a>
+                <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full inline-flex items-center justify-center rounded-full bg-brand-500 py-3 text-center text-base font-bold text-white transition-all hover:bg-brand-600">
+                    Pesan Sekarang
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/50 via-white to-slate-50 py-16 md:py-24">
+        <!-- Background Decorative Circles -->
+        <div class="absolute -top-40 -right-40 -z-10 h-96 w-96 rounded-full bg-brand-100/40 blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 -z-10 h-80 w-80 rounded-full bg-secondary-100/30 blur-3xl"></div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-semibold text-brand-700">
+                        <span class="h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        Promo Minggu Ini: Diskon 20% Pengguna Baru
+                    </span>
+                    <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl lg:leading-tight">
+                        Kembalikan <span class="bg-gradient-to-r from-brand-500 to-secondary-500 bg-clip-text text-transparent">Kilau Bersih</span> Sepatu Kesayangan Anda!
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
+                        Kami merawat sepatu Anda dengan teknik profesional, detergen ramah lingkungan, dan peralatan khusus agar kembali bersih, wangi, serta bebas bakteri layaknya baru beli.
+                    </p>
+
+                    <!-- Features Highlights -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4 max-w-xl mx-auto lg:mx-0">
+                        <div class="flex items-center gap-2.5 justify-center lg:justify-start">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-brand-600"><i class="fa-solid fa-check"></i></span>
+                            <span class="text-sm font-medium text-slate-700">Pasti Bersih & Harum</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 justify-center lg:justify-start">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-brand-600"><i class="fa-solid fa-truck-fast"></i></span>
+                            <span class="text-sm font-medium text-slate-700">Layanan Antar Jemput</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 justify-center lg:justify-start col-span-2 md:col-span-1">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-brand-600"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span class="text-sm font-medium text-slate-700">Garansi Cuci Ulang</span>
+                        </div>
+                    </div>
+
+                    <!-- Hero Call to Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6">
+                        <button onclick="openBookingModal()" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-500/20 transition-all hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Booking Jemput Sekarang
+                        </button>
+                        <a href="#before-after" class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-200 bg-white px-8 py-4 text-base font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50">
+                            Lihat Hasil Portofolio
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Area -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Frame / Image Decorative -->
+                        <div class="aspect-square w-full rounded-2xl bg-gradient-to-tr from-brand-100 to-indigo-100 p-4 shadow-xl">
+                            <div class="relative h-full w-full overflow-hidden rounded-xl bg-white shadow-inner flex flex-col justify-center items-center p-6 text-center">
+                                <!-- Simulated Shoe Graphic using SVGs & Badges -->
+                                <div class="w-full h-44 flex items-center justify-center relative mb-6">
+                                    <span class="absolute top-2 right-2 bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Kotor</span>
+                                    <span class="absolute bottom-2 left-2 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Bersih</span>
+                                    
+                                    <!-- Clean Shoes Mockup Icon/Image -->
+                                    <div class="text-9xl text-slate-200 absolute">
+                                        <i class="fa-solid fa-shoe-prints transform rotate-12"></i>
+                                    </div>
+                                    <svg class="h-40 w-auto text-brand-500 relative drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                    </svg>
+                                    <!-- Custom SVG sneaker icon illustrative -->
+                                    <svg class="absolute w-36 h-36 text-brand-600 animate-bounce" style="animation-duration: 3s;" fill="currentColor" viewBox="0 0 512 512">
+                                        <path d="M504.6 248.4c-8.5-10.2-23.4-11.7-33.8-3.5L341.6 348c-12.7 10-29.6 13.9-45.5 10.4L136.2 322c-9.1-2-18.4 1.8-23.6 9.6L16.2 476.3c-7.6 11.4-4.5 26.8 6.9 34.4s26.8 4.5 34.4-6.9l80.5-120.7c1.3-2 3.6-2.9 5.9-2.4l159.9 36.4c29.4 6.7 60.5-.5 84-19.1l129.2-102.5c10.3-8.2 11.9-23.2 3.5-33.6zM224 96c0-17.7-14.3-32-32-32s-32 14.3-32 32 14.3 32 32 32 32-14.3 32-32zm224 48c0-17.7-14.3-32-32-32s-32 14.3-32 32 14.3 32 32 32 32-14.3 32-32z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-800">Teknologi <span class="text-brand-500">HydroClean™</span></h3>
+                                <p class="text-sm text-slate-500 mt-1">Metode pencucian tanpa merusak serat kain dan warna sepatu kesayangan.</p>
+                                
+                                <!-- Little Floating Trust Badge -->
+                                <div class="absolute -bottom-5 -right-5 bg-white py-3 px-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3">
+                                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-500">
+                                        <i class="fa-solid fa-star text-lg"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <div class="text-sm font-bold text-slate-800">4.9 / 5.0 Rating</div>
+                                        <div class="text-xs text-slate-500">Dari 1,200+ Sepatu</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY BENEFITS SECTION -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Mengapa CleanStep?</h2>
+                <p class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Perawatan Terbaik Untuk Langkah Terbaik Anda
+                </p>
+                <p class="text-lg text-slate-600">
+                    Kami tidak sekadar mencuci, kami memahami material sepatu Anda untuk memberikan treatment yang presisi dan aman.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <!-- Benefit 1 -->
+                <div class="p-8 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl hover:border-transparent transition-all group">
+                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-600 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-user-doctor text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Shoes Specialist</h3>
+                    <p class="text-slate-600">
+                        Ditangani langsung oleh kru berpengalaman yang terlatih memahami karakteristik bahan Canvas, Suede, Leather, hingga Mesh.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="p-8 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl hover:border-transparent transition-all group">
+                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 group-hover:bg-sky-500 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Premium Cleaner & Tools</h3>
+                    <p class="text-slate-600">
+                        Menggunakan cairan pembersih premium berstandar internasional yang aman untuk warna dan serat, serta sikat khusus bertingkat kehalusan.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="p-8 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:shadow-xl hover:border-transparent transition-all group">
+                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-truck-ramp-box text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Antar Jemput Instan</h3>
+                    <p class="text-slate-600">
+                        Malas keluar rumah? Tim kurir kami siap menjemput sepatu kotor Anda dan mengantarkannya kembali dalam kondisi rapi dan higienis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAUNDRY SERVICES / PACKAGES -->
+    <section id="layanan" class="py-20 bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Layanan Kami</h2>
+                <p class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Pilihan Treatment Sesuai Kebutuhan Sepatu Anda
+                </p>
+                <p class="text-lg text-slate-600">
+                    Dari pembersihan cepat harian hingga restorasi warna total, kami siap mengembalikan performa optimal sepatu Anda.
+                </p>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+                
+                <!-- Package 1 -->
+                <div class="flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md transition-all relative overflow-hidden group">
+                    <span class="absolute top-0 right-0 bg-brand-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl">POPULER</span>
+                    <div class="mb-4 text-brand-500 text-3xl"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="text-lg font-bold text-slate-900">Fast Clean</h3>
+                    <p class="text-sm text-slate-500 mt-1 mb-4 flex-grow">Pembersihan cepat bagian luar (upper & midsole). Cocok untuk pemakaian rutin sehari-hari.</p>
+                    <div class="border-t border-slate-100 pt-4 mt-auto">
+                        <div class="text-xs text-slate-400">Mulai dari</div>
+                        <div class="text-2xl font-black text-slate-900">Rp 30.000 <span class="text-xs font-normal text-slate-500">/ pasang</span></div>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md transition-all group">
+                    <div class="mb-4 text-brand-500 text-3xl"><i class="fa-solid fa-sparkles"></i></div>
+                    <h3 class="text-lg font-bold text-slate-900">Deep Clean</h3>
+                    <p class="text-sm text-slate-500 mt-1 mb-4 flex-grow">Pembersihan menyeluruh di seluruh bagian: Upper, Insole, Shoelace, Midsole, & Outsole.</p>
+                    <div class="border-t border-slate-100 pt-4 mt-auto">
+                        <div class="text-xs text-slate-400">Mulai dari</div>
+                        <div class="text-2xl font-black text-slate-900">Rp 60.000 <span class="text-xs font-normal text-slate-500">/ pasang</span></div>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md transition-all group">
+                    <div class="mb-4 text-brand-500 text-3xl"><i class="fa-solid fa-droplet-slash"></i></div>
+                    <h3 class="text-lg font-bold text-slate-900">Unyellowing</h3>
+                    <p class="text-sm text-slate-500 mt-1 mb-4 flex-grow">Treatment khusus menghilangkan noda kuning akibat oksidasi pada sol sepatu putih kesayangan.</p>
+                    <div class="border-t border-slate-100 pt-4 mt-auto">
+                        <div class="text-xs text-slate-400">Mulai dari</div>
+                        <div class="text-2xl font-black text-slate-900">Rp 80.000 <span class="text-xs font-normal text-slate-500">/ pasang</span></div>
+                    </div>
+                </div>
+
+                <!-- Package 4 -->
+                <div class="flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md transition-all group">
+                    <div class="mb-4 text-brand-500 text-3xl"><i class="fa-solid fa-paint-roller"></i></div>
+                    <h3 class="text-lg font-bold text-slate-900">Repaint & Recolor</h3>
+                    <p class="text-sm text-slate-500 mt-1 mb-4 flex-grow">Pengecatan ulang atau restorasi warna yang pudar menggunakan cat khusus berkualitas tinggi.</p>
+                    <div class="border-t border-slate-100 pt-4 mt-auto">
+                        <div class="text-xs text-slate-400">Mulai dari</div>
+                        <div class="text-2xl font-black text-slate-900">Rp 120.000 <span class="text-xs font-normal text-slate-500">/ pasang</span></div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-slate-600 text-sm mb-4">Punya jenis sepatu khusus seperti leather boot, suede premium, atau luxury brand?</p>
+                <button onclick="openBookingModal()" class="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-bold transition-colors">
+                    Konsultasikan Sepatu Anda Sekarang <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE BEFORE/AFTER SLIDER SECTION -->
+    <section id="before-after" class="py-20 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Content Column -->
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                    <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Bukti Nyata Kualitas</h2>
+                    <p class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                        Geser Untuk Melihat Keajaiban CleanStep!
+                    </p>
+                    <p class="text-slate-600">
+                        Kami mengembalikan warna asli, menghilangkan noda membandel, lumpur kering, hingga jamur tanpa merusak tekstur sepatu Anda.
+                    </p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-3 justify-center lg:justify-start">
+                            <i class="fa-solid fa-circle-check text-brand-500 text-xl"></i>
+                            <span class="font-medium text-slate-700">99% Noda Bandel Hilang</span>
+                        </div>
+                        <div class="flex items-center gap-3 justify-center lg:justify-start">
+                            <i class="fa-solid fa-circle-check text-brand-500 text-xl"></i>
+                            <span class="font-medium text-slate-700">Warna Putih Kembali Cerah</span>
+                        </div>
+                        <div class="flex items-center gap-3 justify-center lg:justify-start">
+                            <i class="fa-solid fa-circle-check text-brand-500 text-xl"></i>
+                            <span class="font-medium text-slate-700">Bebas Bau & Steril dari Kuman</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Column -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div class="w-full max-w-lg">
+                        <!-- Before/After Component -->
+                        <div class="slider-container relative rounded-2xl shadow-2xl border-4 border-white aspect-[4/3] w-full select-none overflow-hidden bg-slate-100">
+                            
+                            <!-- BEFORE Image (Dirty Shoe Mockup) -->
+                            <div class="absolute inset-0 bg-amber-900/10 flex flex-col items-center justify-center p-6 text-center">
+                                <div class="text-9xl text-amber-800/15 mb-4 transform -rotate-12 select-none">
+                                    <i class="fa-solid fa-shoe-prints"></i>
+                                </div>
+                                <h4 class="text-amber-950 font-bold text-lg md:text-xl">Kotor & Kusam</h4>
+                                <p class="text-amber-900 text-sm max-w-xs mt-1">Noda menguning & tumpukan debu kering.</p>
+                            </div>
+
+                            <!-- AFTER Image (Clean Shoe Mockup Overlay) -->
+                            <div id="after-image" class="image-after bg-teal-50 flex flex-col items-center justify-center p-6 text-center transition-all duration-75" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+                                <div class="text-9xl text-brand-500/15 mb-4 transform -rotate-12 select-none">
+                                    <i class="fa-solid fa-shoe-prints"></i>
+                                </div>
+                                <h4 class="text-brand-950 font-bold text-lg md:text-xl">Bersih Maksimal</h4>
+                                <p class="text-brand-800 text-sm max-w-xs mt-1">Putih bersinar kembali dan harum segar.</p>
+                            </div>
+
+                            <!-- STATIC BADGES (Placed outside clip zones to prevent overlap & clipping text) -->
+                            <div class="absolute top-4 left-4 z-20 pointer-events-none">
+                                <span class="bg-brand-500 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg uppercase tracking-wider shadow-md flex items-center gap-1.5">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
+                                    Sesudah
+                                </span>
+                            </div>
+                            <div class="absolute top-4 right-4 z-20 pointer-events-none">
+                                <span class="bg-amber-800 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg uppercase tracking-wider shadow-md">
+                                    Sebelum
+                                </span>
+                            </div>
+
+                            <!-- Divider Bar & Handle -->
+                            <div id="slider-bar" class="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-20 flex items-center justify-center pointer-events-none" style="left: 50%;">
+                                <div class="h-10 w-10 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-lg border-2 border-white">
+                                    <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                                </div>
+                            </div>
+
+                            <!-- Hidden Range Input for Accessibility & Touch Control -->
+                            <input type="range" min="0" max="100" value="50" id="slider-range" class="absolute inset-0 opacity-0 cursor-ew-resize z-30 w-full h-full">
+                        </div>
+                        <p class="text-center text-xs text-slate-400 mt-3 italic">Geser slider ke kiri dan kanan untuk melihat perbedaan</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PRICE ESTIMATOR -->
+    <section id="estimator" class="py-20 bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Kalkulator Harga</h2>
+                <p class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Estimasikan Biaya Perawatan Anda
+                </p>
+                <p class="text-lg text-slate-600">
+                    Pilih jenis sepatu dan tipe layanan untuk mendapatkan perkiraan harga instan sebelum melakukan pemesanan.
+                </p>
+            </div>
+
+            <!-- Estimator Interface -->
+            <div class="mt-12 max-w-3xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-100 p-6 md:p-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Column Left: Inputs -->
+                    <div class="space-y-6">
+                        <!-- 1. Shoe Type Selection -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-3">Pilih Jenis Sepatu</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" onclick="selectShoeType('canvas', 0)" id="btn-shoe-canvas" class="shoe-btn border-2 border-brand-500 bg-brand-50/50 text-brand-700 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all">
+                                    <i class="fa-solid fa-shoe-prints text-xl mb-1"></i>
+                                    <span class="text-xs font-semibold">Canvas / Sneaker</span>
+                                </button>
+                                <button type="button" onclick="selectShoeType('leather', 15000)" id="btn-shoe-leather" class="shoe-btn border-2 border-slate-200 hover:border-slate-300 text-slate-600 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all">
+                                    <i class="fa-solid fa-boot text-xl mb-1"></i>
+                                    <span class="text-xs font-semibold">Leather / Boot</span>
+                                </button>
+                                <button type="button" onclick="selectShoeType('suede', 10000)" id="btn-shoe-suede" class="shoe-btn border-2 border-slate-200 hover:border-slate-300 text-slate-600 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all">
+                                    <i class="fa-solid fa-cloud text-xl mb-1"></i>
+                                    <span class="text-xs font-semibold">Suede / Nubuck</span>
+                                </button>
+                                <button type="button" onclick="selectShoeType('luxury', 25000)" id="btn-shoe-luxury" class="shoe-btn border-2 border-slate-200 hover:border-slate-300 text-slate-600 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all">
+                                    <i class="fa-solid fa-crown text-xl mb-1"></i>
+                                    <span class="text-xs font-semibold">Luxury / Premium</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Treatment Selection -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Pilih Layanan Perawatan</label>
+                            <select id="treatment-select" onchange="calculatePrice()" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-700 font-medium focus:border-brand-500 focus:ring-brand-500 focus:outline-none">
+                                <option value="30000">Fast Clean - Rp 30.000</option>
+                                <option value="60000" selected>Deep Clean - Rp 60.000</option>
+                                <option value="80000">Unyellowing - Rp 80.000</option>
+                                <option value="120000">Repaint & Recolor - Rp 120.000</option>
+                            </select>
+                        </div>
+
+                        <!-- 3. Quantity / Number of Pairs -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Jumlah Pasang Sepatu</label>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="adjustQty(-1)" class="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 font-bold text-lg">-</button>
+                                <span id="qty-display" class="w-12 text-center text-lg font-bold text-slate-800">1</span>
+                                <button type="button" onclick="adjustQty(1)" class="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 font-bold text-lg">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column Right: Calculation Result -->
+                    <div class="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between border border-slate-100">
+                        <div class="space-y-4">
+                            <h4 class="text-base font-bold text-slate-800">Rincian Estimasi Biaya</h4>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Layanan Utama</span>
+                                    <span id="summary-treatment-cost">Rp 60.000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tambahan Bahan</span>
+                                    <span id="summary-shoe-addon">+ Rp 0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Jumlah Pasang</span>
+                                    <span id="summary-qty">1 pasang</span>
+                                </div>
+                                <hr class="border-dashed border-slate-200 my-2">
+                                <div class="flex justify-between text-base font-bold text-slate-950">
+                                    <span>Total Estimasi</span>
+                                    <span id="summary-total" class="text-brand-600 text-xl">Rp 60.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 space-y-3">
+                            <div class="text-[11px] text-slate-400 leading-relaxed">
+                                *Harga di atas adalah estimasi sementara. Biaya final akan disesuaikan setelah tim spesialis kami memeriksa langsung kondisi fisik sepatu.
+                            </div>
+                            <button onclick="bookWithEstimate()" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-brand-600 hover:-translate-y-0.5">
+                                <i class="fa-solid fa-clipboard-check"></i> Pesan dengan Estimasi Ini
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-20 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Ulasan Pelanggan</h2>
+                <p class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Apa Kata Mereka Tentang CleanStep?
+                </p>
+                <p class="text-lg text-slate-600">
+                    Kepuasan pelanggan adalah prioritas utama kami. Berikut adalah tanggapan jujur dari mereka yang telah mencoba layanan kami.
+                </p>
+            </div>
+
+            <!-- Testimonial Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <!-- Testimonial 1 -->
+                <div class="p-8 rounded-2xl border border-slate-100 bg-slate-50/30 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic">
+                            "Luar biasa! Sepatu Converse putih saya yang tadinya kuning parah karena oksidasi bisa jadi putih bersih lagi lewat paket Unyellowing. Sangat rekomen!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6">
+                        <div class="h-10 w-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold">
+                            R
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Rizky Ramadhan</div>
+                            <div class="text-xs text-slate-400">Pekerja Swasta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="p-8 rounded-2xl border border-slate-100 bg-slate-50/30 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic">
+                            "Fitur pick-up gratisnya sangat ngebantu banget buat saya yang super sibuk. Sepatu dijemput di kantor dan diantar balik ke rumah dalam keadaan wangi, bersih, dan dibungkus rapi."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6">
+                        <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                            S
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Sarah Amelia</div>
+                            <div class="text-xs text-slate-400">Marketing Executive</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="p-8 rounded-2xl border border-slate-100 bg-slate-50/30 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic">
+                            "Mencoba jasa Repaint untuk sepatu boots kulit saya yang warnanya pudar. Hasilnya rapi sekali, warnanya rata dan tidak berbau cat kimia menyengat. Worth the price!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6">
+                        <div class="h-10 w-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold">
+                            A
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Andika Wijaya</div>
+                            <div class="text-xs text-slate-400">Kolektor Sneaker</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-20 bg-slate-50">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-12">
+                <h2 class="text-xs font-bold tracking-widest text-brand-500 uppercase">Tanya Jawab</h2>
+                <p class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Pertanyaan yang Sering Diajukan
+                </p>
+            </div>
+
+            <!-- FAQ Accordion List -->
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/60 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-6 text-left font-bold text-slate-800 hover:text-brand-500 focus:outline-none transition-colors">
+                        <span>Berapa lama proses pengerjaan laundry sepatu?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-plus transition-transform"></i>
+                    </button>
+                    <div id="faq-content-1" class="hidden px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                        Proses pengerjaan standar berkisar antara 2 s.d 4 hari kerja, tergantung pada tingkat kekotoran dan jenis layanan yang dipilih (Fast Clean umumnya selesai 1 hari, sementara Repaint/Unyellowing memerlukan waktu hingga 4 hari untuk hasil optimal).
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/60 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-6 text-left font-bold text-slate-800 hover:text-brand-500 focus:outline-none transition-colors">
+                        <span>Apakah detergen yang digunakan aman untuk semua warna sepatu?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-plus transition-transform"></i>
+                    </button>
+                    <div id="faq-content-2" class="hidden px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                        Ya, kami menggunakan cairan pembersih premium berstandar khusus sepatu (specialist shoe cleaner) yang ramah serat, tidak korosif, dan tidak luntur. Kami menjamin bahan aman dan bebas bahan kimia keras yang merusak lem maupun rajutan sol.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200/60 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-6 text-left font-bold text-slate-800 hover:text-brand-500 focus:outline-none transition-colors">
+                        <span>Bagaimana sistem antar-jemputnya bekerja?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-plus transition-transform"></i>
+                    </button>
+                    <div id="faq-content-3" class="hidden px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                        Cukup hubungi kami melalui formulir pemesanan atau WhatsApp. Kurir kami akan mengonfirmasi jam penjemputan, mengambil sepatu kotor Anda langsung di lokasi, membawa ke workshop untuk dibersihkan, dan mengantarkannya kembali setelah proses pembayaran diselesaikan secara online.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200/60 overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-6 text-left font-bold text-slate-800 hover:text-brand-500 focus:outline-none transition-colors">
+                        <span>Apakah ada garansi jika hasil cuci kurang bersih?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-plus transition-transform"></i>
+                    </button>
+                    <div id="faq-content-4" class="hidden px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                        Tentu saja. Kami memberikan Garansi Cuci Ulang gratis dalam waktu 1x24 jam setelah sepatu diterima kembali oleh pelanggan, jika Anda merasa hasil pencucian masih belum optimal atau masih meninggalkan noda yang seharusnya bisa dihilangkan.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION OVERVIEW -->
+    <section class="py-16 bg-gradient-to-r from-brand-600 to-teal-800 text-white relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-teal-500/30 blur-2xl"></div>
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+            <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Siap Mengembalikan Kegemilangan Sepatu Anda?</h2>
+            <p class="text-lg text-teal-100 max-w-2xl mx-auto">
+                Dapatkan promo diskon khusus, layanan kurir antar-jemput terpercaya, dan jaminan keamanan perawatan terbaik hanya di CleanStep.
+            </p>
+            <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openBookingModal()" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-brand-700 shadow-xl transition-all hover:bg-teal-50 hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi via WhatsApp
+                </button>
+                <a href="tel:+6285267687973" class="inline-flex items-center justify-center gap-2 rounded-full border border-teal-400 bg-teal-800/25 px-8 py-4 text-base font-bold text-white transition-all hover:bg-teal-700/50">
+                    <i class="fa-solid fa-phone"></i> Hubungi Telepon
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Col 1: Brand Info -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-500 to-secondary-500 text-white">
+                            <i class="fa-solid fa-shoe-prints text-lg transform -rotate-45"></i>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">Clean<span class="text-brand-500">Step</span></span>
+                    </a>
+                    <p class="text-sm">
+                        Solusi layanan jasa cuci, pembersihan mendalam, unyellowing, hingga pengecatan ulang sepatu terpercaya dengan kualitas premium.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-white transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook text-xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigasi</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#tentang" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition-colors">Layanan</a></li>
+                        <li><a href="#before-after" class="hover:text-white transition-colors">Kualitas Clean</a></li>
+                        <li><a href="#estimator" class="hover:text-white transition-colors">Kalkulator Biaya</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Operational Hours -->
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Jam Operasional</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between"><span>Senin - Jumat:</span> <span class="text-white">09:00 - 19:00</span></li>
+                        <li class="flex justify-between"><span>Sabtu:</span> <span class="text-white">10:00 - 17:00</span></li>
+                        <li class="flex justify-between"><span>Minggu:</span> <span class="text-emerald-400">Libur (Hanya Chat)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact/Address -->
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Workshop</h3>
+                    <p class="text-sm leading-relaxed mb-3">
+                        Jl. Sudirman No. 45A, Senayan, Jakarta Selatan, DKI Jakarta 12190.
+                    </p>
+                    <p class="text-sm font-bold text-white">Email: <span class="font-normal text-slate-400">support@cleanstep.com</span></p>
+                </div>
+            </div>
+
+            <hr class="border-slate-800 my-8">
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 CleanStep. Seluruh Hak Cipta Dilindungi.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE BOOKING MODAL (POPUP FORM) -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <!-- Modal Card -->
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden transform transition-all">
+            <!-- Modal Header -->
+            <div class="bg-brand-500 text-white p-6 relative">
+                <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-white/80 hover:text-white text-xl focus:outline-none">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 class="text-xl font-bold">Booking Layanan Laundry Sepatu</h3>
+                <p class="text-xs text-brand-100 mt-1">Lengkapi data Anda, kurir kami akan segera mengonfirmasi lewat WhatsApp.</p>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="booking-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <!-- 1. Name -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap *</label>
+                    <input type="text" id="cust-name" required placeholder="Contoh: Budi Santoso" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <!-- 2. Phone / WhatsApp -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">No. WhatsApp Aktif *</label>
+                    <input type="tel" id="cust-phone" required placeholder="Contoh: 085267687973" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <!-- Grid 3. Service Type & Qty -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Layanan Perawatan *</label>
+                        <select id="modal-service" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500 focus:outline-none">
+                            <option value="Fast Clean">Fast Clean (Rp 30k)</option>
+                            <option value="Deep Clean" selected>Deep Clean (Rp 60k)</option>
+                            <option value="Unyellowing">Unyellowing (Rp 80k)</option>
+                            <option value="Repaint & Recolor">Repaint & Recolor (Rp 120k)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Jumlah Pasang *</label>
+                        <input type="number" id="modal-qty" min="1" value="1" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- 4. Delivery Option (Antar Jemput atau Walk-in) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Metode Pengiriman *</label>
+                    <div class="grid grid-cols-2 gap-3 mt-1">
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="delivery-method" value="Antar-Jemput" checked class="text-brand-500 focus:ring-brand-500">
+                            <span class="text-xs font-semibold text-slate-700">Jemput ke Rumah</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="delivery-method" value="Walk-In" class="text-brand-500 focus:ring-brand-500">
+                            <span class="text-xs font-semibold text-slate-700">Datang ke Workshop</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5. Address (Show conditionally or always text-area if delivery chosen) -->
+                <div id="address-container">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Alamat Penjemputan / Keterangan Tambahan</label>
+                    <textarea id="cust-address" rows="2" placeholder="Tuliskan alamat penjemputan lengkap beserta jenis/merk sepatu..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-brand-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-brand-600">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION BOX (TO REPLACE NATIVE ALERT) -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm transition-all duration-300">
+        <div id="toast-icon-bg" class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+            <i class="fa-solid fa-circle-check" id="toast-icon"></i>
+        </div>
+        <p class="text-sm font-medium" id="toast-message">Pesan Anda berhasil dikirim!</p>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                menuIcon.className = 'fa-solid fa-xmark text-2xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            }
+        }
+
+        // 2. Before / After Slider Logic
+        const sliderRange = document.getElementById('slider-range');
+        const afterImage = document.getElementById('after-image');
+        const sliderBar = document.getElementById('slider-bar');
+
+        if(sliderRange) {
+            sliderRange.addEventListener('input', (e) => {
+                const value = e.target.value;
+                // Update clip-path of afterImage
+                afterImage.style.clipPath = `polygon(0 0, ${value}% 0, ${value}% 100%, 0 100%)`;
+                // Update slider bar position
+                sliderBar.style.left = `${value}%`;
+            });
+        }
+
+        // 3. Price Estimator Logic
+        let selectedShoeAddon = 0;
+        let selectedShoeLabel = "Canvas / Sneaker";
+        let quantity = 1;
+
+        function selectShoeType(type, addonValue) {
+            // Update UI buttons styling
+            document.querySelectorAll('.shoe-btn').forEach(btn => {
+                btn.className = "shoe-btn border-2 border-slate-200 hover:border-slate-300 text-slate-600 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all";
+            });
+
+            // Highlight selected button
+            const activeBtn = document.getElementById(`btn-shoe-${type}`);
+            if (activeBtn) {
+                activeBtn.className = "shoe-btn border-2 border-brand-500 bg-brand-50/50 text-brand-700 rounded-xl p-3 flex flex-col items-center justify-center text-center transition-all";
+            }
+
+            selectedShoeAddon = addonValue;
+            
+            // Map Label
+            if(type === 'canvas') selectedShoeLabel = "Canvas / Sneaker";
+            if(type === 'leather') selectedShoeLabel = "Leather / Boot";
+            if(type === 'suede') selectedShoeLabel = "Suede / Nubuck";
+            if(type === 'luxury') selectedShoeLabel = "Luxury / Premium";
+
+            calculatePrice();
+        }
+
+        function adjustQty(amount) {
+            quantity = Math.max(1, quantity + amount);
+            document.getElementById('qty-display').innerText = quantity;
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const treatmentCost = parseInt(document.getElementById('treatment-select').value) || 0;
+            const singlePairTotal = treatmentCost + selectedShoeAddon;
+            const finalTotal = singlePairTotal * quantity;
+
+            // Update Summary Display
+            document.getElementById('summary-treatment-cost').innerText = `Rp ${treatmentCost.toLocaleString('id-ID')}`;
+            document.getElementById('summary-shoe-addon').innerText = `+ Rp ${selectedShoeAddon.toLocaleString('id-ID')}`;
+            document.getElementById('summary-qty').innerText = `${quantity} pasang (${selectedShoeLabel})`;
+            document.getElementById('summary-total').innerText = `Rp ${finalTotal.toLocaleString('id-ID')}`;
+        }
+
+        // Book with Estimator Values
+        function bookWithEstimate() {
+            const treatmentSelect = document.getElementById('treatment-select');
+            const selectedTreatmentText = treatmentSelect.options[treatmentSelect.selectedIndex].text.split(' - ')[0];
+            
+            // Pre-fill the modal
+            document.getElementById('modal-service').value = selectedTreatmentText;
+            document.getElementById('modal-qty').value = quantity;
+            document.getElementById('cust-address').value = `Jenis sepatu: ${selectedShoeLabel}. Estimasi biaya: ${document.getElementById('summary-total').innerText}. `;
+
+            openBookingModal();
+        }
+
+        // 4. FAQ Accordion Logic
+        function toggleFaq(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+
+            if(content.classList.contains('hidden')) {
+                // Close all first optionally, but allowing multiple open is also fine. Let's just toggle.
+                content.classList.remove('hidden');
+                icon.className = 'fa-solid fa-minus transition-transform transform rotate-180 text-brand-500';
+            } else {
+                content.classList.add('hidden');
+                icon.className = 'fa-solid fa-plus transition-transform';
+            }
+        }
+
+        // 5. Booking Modal Logic
+        const modal = document.getElementById('booking-modal');
+        
+        function openBookingModal() {
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Disable scroll background
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Re-enable scroll
+        }
+
+        // Handle Close modal when clicking outside form
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeBookingModal();
+            }
+        });
+
+        // 6. Form Submission (Open WhatsApp)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const service = document.getElementById('modal-service').value;
+            const qty = document.getElementById('modal-qty').value;
+            const method = document.querySelector('input[name="delivery-method"]:checked').value;
+            const address = document.getElementById('cust-address').value;
+
+            // Constructing WhatsApp Message
+            const waNumber = "6285267687973"; // Menggunakan nomor WhatsApp Anda
+            const message = `Halo CleanStep, saya ingin booking jasa laundry sepatu:%0A%0A` +
+                            `• *Nama:* ${encodeURIComponent(name)}%0A` +
+                            `• *No. HP/WA:* ${encodeURIComponent(phone)}%0A` +
+                            `• *Layanan:* ${encodeURIComponent(service)}%0A` +
+                            `• *Jumlah:* ${encodeURIComponent(qty)} Pasang%0A` +
+                            `• *Metode:* ${encodeURIComponent(method)}%0A` +
+                            `• *Alamat/Keterangan:* ${encodeURIComponent(address)}%0A%0A` +
+                            `Mohon diproses untuk jadwal penjemputan/pengerjaannya ya. Terima kasih!`;
+
+            // Open WhatsApp Link
+            const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${message}`;
+            window.open(waUrl, '_blank');
+
+            // Show Toast Success
+            showToast("Pesanan Berhasil Disiapkan! Mengalihkan ke WhatsApp...");
+            
+            // Reset & Close Modal
+            document.getElementById('booking-form').reset();
+            closeBookingModal();
+        }
+
+        // 7. Custom Toast Notification
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIconBg = document.getElementById('toast-icon-bg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            if (isSuccess) {
+                toastIconBg.className = "flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400";
+                toastIcon.className = "fa-solid fa-circle-check";
+            } else {
+                toastIconBg.className = "flex h-8 w-8 items-center justify-center rounded-full bg-rose-500/20 text-rose-400";
+                toastIcon.className = "fa-solid fa-circle-exclamation";
+            }
+
+            // Slide in Toast
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
